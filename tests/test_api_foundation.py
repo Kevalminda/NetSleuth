@@ -79,7 +79,7 @@ def test_only_foundation_resources_exposed(api_url):
 
 def test_configuration_defaults_and_environment():
     settings = load_settings({})
-    assert settings.host == "127.0.0.1" and settings.port == 8000
+    assert settings.host == "127.0.0.1" and settings.port == 8001
     configured = load_settings({"NETSLEUTH_API_PORT": "8001", "NETSLEUTH_API_CAPTURE_MAX_PACKETS": "50"})
     assert configured.port == 8001 and configured.capture_max_packets == 50
     with pytest.raises(ValidationError):

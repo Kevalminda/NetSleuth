@@ -6,7 +6,7 @@ Run from the project root with the existing environment:
 .\.venv\Scripts\python.exe -m api.main
 ```
 
-Default URL: `http://127.0.0.1:8000`; OpenAPI documentation: `/docs`.
+Default URL: `http://127.0.0.1:8001`; OpenAPI documentation: `/docs`.
 Use exactly one API process/worker. In-memory jobs and the capture slot are
 application-owned, not coordinated across processes or with Streamlit.
 The API remains loopback-only. No authentication or remote deployment is provided.

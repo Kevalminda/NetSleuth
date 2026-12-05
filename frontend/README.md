@@ -4,24 +4,46 @@ Explicit DEMO and API modes preserve the original dashboard design. API errors n
 
 ## Run
 
-From the repository root:
+Start the API from the repository root in PowerShell terminal 1:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn api.main:create_app --factory --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m api.main
 ```
 
-From frontend/:
+The API listens on http://127.0.0.1:8001 by default.
+Health endpoint: http://127.0.0.1:8001/api/v1/health
+
+Start the frontend in PowerShell terminal 2:
 
 ```powershell
+cd .\frontend
 npm.cmd run dev
+```
+
+Open http://127.0.0.1:5173.
+The frontend uses /api/v1 through the Vite proxy, which targets API port 8001.
+To override the API URL, edit .env.development.local and restart Vite.
+
+### Frontend validation
+
+```powershell
 npm.cmd test
 npm.cmd run build
 npm.cmd run lint
 ```
 
-Open http://127.0.0.1:5173. Select API, then Settings or Live Traffic to capture or load a dataset ID. VITE_API_BASE_URL defaults to http://127.0.0.1:8000/api/v1. Copy .env.example to .env.development.local to override it and restart Vite. The development proxy also supports /api/v1. Production builds embed the URL. CORS permits local development/preview origins on ports 5173 and 4173 only, without credentials.
+Run these commands from the frontend directory.
 
-Validation preserved the older API on port 8000 and started the current implementation on **8001**. The ignored local .env.development.local points to http://127.0.0.1:8001/api/v1. Use --port 8001 above for this setup. Dataset stores belong to their API process and are not persistent or shared.
+### Backend validation
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m compileall -q api tests
+```
+
+Run these commands from the repository root.
+
+Use exactly one API process/worker. API datasets and capture jobs are stored in memory and are cleared when the API restarts. The API is loopback-only and does not provide authentication or remote deployment.
 
 ## Endpoint mapping
 

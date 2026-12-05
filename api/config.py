@@ -10,7 +10,7 @@ class Settings(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
 
     host: str = "127.0.0.1"
-    port: int = Field(default=8000, ge=1, le=65535)
+    port: int = Field(default=8001, ge=1, le=65535)
     capture_max_duration_seconds: int = Field(default=10, ge=1, le=10)
     capture_max_packets: int = Field(default=100, ge=1, le=100)
     # One worker per API application; deploy exactly one application process.
