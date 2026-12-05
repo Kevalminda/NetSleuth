@@ -1,17 +1,17 @@
 ﻿export type Page = 'Overview' | 'Live Traffic' | 'Packets' | 'Security' | 'Settings'
-export type Protocol = 'TCP' | 'UDP' | 'DNS' | 'ICMP'
+export type Protocol = string
 
 export interface Packet {
   id: number
   timestamp: string
-  protocol: Protocol
-  source: string
-  destination: string
+  protocol: Protocol | null
+  source: string | null
+  destination: string | null
   sourcePort: number | null
   destinationPort: number | null
-  length: number
+  length: number | null
   flags: string | null
-  info: string
+  info: string | null
 }
 
 export interface TrafficPoint {

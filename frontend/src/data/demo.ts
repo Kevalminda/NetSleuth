@@ -10,7 +10,7 @@ export const packets: Packet[] = Array.from({ length: 120 }, (_, i) => {
     flags: protocol === 'TCP' ? scan ? 'SYN' : 'PSH, ACK' : null, info: scan ? 'Synthetic initial connection attempt' : protocol === 'DNS' ? 'Query A · example.test' : protocol === 'ICMP' ? 'Echo request' : 'Demonstration traffic' }
 })
 export const protocolData = (Object.keys(protocolColors) as Protocol[]).map(name => ({ name, value: packets.filter(p => p.protocol === name).length, color: protocolColors[name] }))
-export const totalBytes = packets.reduce((sum, p) => sum + p.length, 0)
+export const totalBytes = packets.reduce((sum, p) => sum + (p.length ?? 0), 0)
 export const traffic: TrafficPoint[] = Array.from({ length: 12 }, (_, i) => ({ time: `14:32:${String(i * 5).padStart(2, '0')}`, incoming: [21, 28, 24, 40, 34, 52, 47, 63, 42, 49, 35, 44][i], outgoing: [12, 16, 13, 23, 18, 29, 24, 32, 23, 27, 18, 21][i] }))
 export const nodes: NetworkNode[] = [
   { id: 'gateway', label: 'Gateway', address: '192.0.2.1', role: 'Local network', position: [0, 0, 0], packets: 120 },

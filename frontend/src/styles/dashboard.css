@@ -1073,3 +1073,20 @@ footer>span:last-child {
 
 }
 
+/* API integration uses the existing panel, table and typography hierarchy. */
+.data-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+.data-toolbar label { display:flex; align-items:center; gap:10px; }
+.capture-form { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin:18px 0; }
+.capture-form label { display:flex; flex-direction:column; gap:7px; flex:1 1 140px; min-width:0; }
+.capture-form label:first-child { flex-basis:100%; }
+.capture-form input, .capture-form select { width:100%; min-width:0; padding:9px; border:1px solid #40515f; border-radius:6px; background:#222c35; color:#e5edf3; }
+.capture-form button, .settings-content > button, .table-footer button, .alert-preview button { padding:8px 12px; border:1px solid #40515f; border-radius:6px; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.api-error { padding:14px; margin:16px 0; border:1px solid #a86161; border-radius:8px; color:#edb6b6; }
+.wrap-text, .evidence-json, .packet-detail { overflow-wrap:anywhere; }
+.packet-detail pre, .evidence-json { max-height:300px; overflow:auto; white-space:pre-wrap; background:#202931; padding:12px; border-radius:6px; }
+.header .interface { max-width:300px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.severity[data-severity="High"] { color:#edb6b6; }
+.severity[data-severity="Informational"] { color:#a7b9c9; }
+.kpi-value { overflow-wrap:anywhere; }
+@media (max-width:600px) { .data-toolbar label { flex-wrap:wrap; } .table-footer { flex-wrap:wrap; gap:12px; } .table-footer > div { flex-wrap:wrap; } .capture-form button { width:100%; } .protocol-body { flex-wrap:wrap; } }

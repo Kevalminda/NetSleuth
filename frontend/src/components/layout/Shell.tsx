@@ -1,8 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { Shield, LayoutDashboard, Activity, Layers, ShieldAlert, Settings, Bell, ChevronRight, Network, Menu, X } from 'lucide-react'
 import type { Page } from '../../types'
+import { useSession } from '../../api/Session'
 const links = [{ name: 'Overview', icon: LayoutDashboard }, { name: 'Live Traffic', icon: Activity }, { name: 'Packets', icon: Layers }, { name: 'Security', icon: ShieldAlert }, { name: 'Settings', icon: Settings }] as const
 export function Shell({ page, children }: { page: Page; children: ReactNode }) {
+  const session = useSession()
+  const demo = session.mode === 'demo'
+  const live = session.snapshot?.dataset.provenance.kind === 'live_capture' && session.snapshot.dataset.provenance.synthetic === false
+  const label = demo ? 'DEMO' : session.snapshot ? live ? 'LIVE DATA' : 'API DATA' : 'API · NO DATA'
   const [open, setOpen] = useState(false)
   const [notice, setNotice] = useState(false)
   return <div className="app-shell">
@@ -19,14 +24,14 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
       <div className="nav-label">WORKSPACE</div>
 <nav aria-label="Main navigation">{links.map(({ name, icon: Icon }) => <a key={name} href={`#${name.toLowerCase().replace(' ', '-')}`} aria-current={page === name ? 'page' : undefined} onClick={() => setOpen(false)}>
 <Icon size={18} />
-<span>{name}</span>{name === 'Security' && <span className="nav-count">1</span>}</a>)}</nav>
+<span>{name}</span>{name === 'Security' && <span className="nav-count">{demo ? 1 : session.snapshot?.alerts.total_alerts ?? '—'}</span>}</a>)}</nav>
       <div className="sidebar-bottom">
 <div className="environment">
 <span className="status-dot" />
-<span>Demo workspace<small>Local demonstration data</small>
+<span>{label}<small>{demo ? 'Synthetic demonstration data' : 'Captured dataset snapshots'}</small>
 </span>
 </div>
-<div className="version">NETSLEUTH V2 <span>Milestone 01</span>
+<div className="version">NETSLEUTH V2 <span>Milestone 2.6</span>
 </div>
 </div>
 </aside>
@@ -37,25 +42,25 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
 <span className="breadcrumb">Workspace <ChevronRight size={14} />
 </span>
 <strong>{page}</strong>
-<span className="demo-badge">DEMO</span>
+<span className="demo-badge">{label}</span>
 </div>
 <div className="header-actions">
 <span className="interface">
-<Network size={15} /> Demo interface <span className="status-dot" />
+<Network size={15} /> {demo ? 'Demo interface' : session.snapshot?.dataset.source.interface_label ?? 'No dataset selected'}
 </span>
 <div className="notification-wrap">
 <button className="icon-button" aria-label="Notifications" aria-expanded={notice} onClick={() => setNotice(!notice)}>
 <Bell size={18} />
 <i />
 </button>{notice && <div className="notification" role="status">
-<strong>Demo workspace ready</strong>
-<p>All metrics and alerts are synthetic. No network interface is connected.</p>
+<strong>{label}</strong>
+<p>{demo ? 'All displayed metrics and alerts are synthetic.' : session.connection}</p>
 <button onClick={() => setNotice(false)}>Dismiss</button>
 </div>}</div>
 <span className="header-divider" />
 <div className="profile">
 <span className="avatar">AN</span>
-<span>Analyst<small>Demo workspace</small>
+<span>Analyst<small>{demo ? 'Demo workspace' : 'API workspace'}</small>
 </span>
 </div>
 </div>
@@ -63,7 +68,7 @@ export function Shell({ page, children }: { page: Page; children: ReactNode }) {
     <main id="main" tabIndex={-1}>{children}</main>
 <footer>
 <span>
-<span className="status-dot" /> Demonstration environment · No live capture</span>
+<span className="status-dot" /> {demo ? 'Demonstration environment · synthetic data' : 'API datasets · bounded capture snapshots'}</span>
 <span>NetSleuth / Network visibility, clearly.</span>
 </footer>
 </div>
